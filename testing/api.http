@@ -1,0 +1,76 @@
+@baseUrl = http://localhost:3000
+@token = replace-with-jwt-from-signup-or-login
+@taskId = replace-with-id-from-create-response
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Sign Up (201)
+POST {{baseUrl}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Alex Morgan",
+  "email": "alex@example.com",
+  "password": "password123"
+}
+
+### Log In (200)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "alex@example.com",
+  "password": "password123"
+}
+
+### Unauthorized Access Check (401)
+GET {{baseUrl}}/api/tasks
+
+### Create Task (201)
+POST {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Submit Week 8 Project",
+  "description": "Verify JWT auth and full-stack CRUD",
+  "dueDate": "2026-12-25T10:00:00.000Z"
+}
+
+### Read All Tasks (200)
+GET {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+
+### Filter Completed Tasks (200)
+GET {{baseUrl}}/api/tasks?completed=true
+Authorization: Bearer {{token}}
+
+### Read Single Task (200)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}
+
+### Update Task Status (PATCH 200)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### Replace Task (PUT 200)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Submit Week 8 Project",
+  "description": "Completed full replacement test",
+  "isCompleted": true,
+  "dueDate": "2026-12-25T10:00:00.000Z"
+}
+
+### Delete Task (204)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}
